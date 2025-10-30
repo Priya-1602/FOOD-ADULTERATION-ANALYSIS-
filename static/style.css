@@ -1,0 +1,748 @@
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --success-color: #2ecc71;
+    --warning-color: #f1c40f;
+    --danger-color: #e74c3c;
+    --light-bg: #f8f9fa;
+    --dark-bg: #2c3e50;
+}
+
+body {
+    background-color: var(--light-bg);
+    font-family: 'Poppins', sans-serif;
+    color: var(--primary-color);
+}
+
+.navbar {
+    background: linear-gradient(135deg, var(--dark-bg), var(--secondary-color));
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, rgba(44, 62, 80, 0.9), rgba(52, 152, 219, 0.9));
+    color: white;
+    padding: 4rem 0;
+    margin-bottom: 2rem;
+}
+
+.min-vh-75 {
+    min-height: 75vh;
+}
+
+.feature-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.main-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 1.5rem;
+}
+
+.main-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.card-title {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    padding: 0.75rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+.form-range {
+    height: 1.5rem;
+}
+
+.form-range::-webkit-slider-thumb {
+    background: var(--secondary-color);
+}
+
+.form-range::-moz-range-thumb {
+    background: var(--secondary-color);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--secondary-color), var(--dark-bg));
+    border: none;
+    border-radius: 10px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--secondary-color);
+    color: var(--secondary-color);
+    border-radius: 10px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: var(--secondary-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.alert {
+    border-radius: 10px;
+    border: none;
+    padding: 1rem;
+}
+
+#results {
+    min-height: 200px;
+}
+
+.analysis-result {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+}
+
+.risk-score {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.safety-status {
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 500;
+    display: inline-block;
+    margin: 1rem 0;
+    text-align: center;
+    width: 100%;
+}
+
+.safe {
+    background-color: rgba(46, 204, 113, 0.2);
+    color: var(--success-color);
+}
+
+.warning {
+    background-color: rgba(241, 196, 15, 0.2);
+    color: var(--warning-color);
+}
+
+.danger {
+    background-color: rgba(231, 76, 60, 0.2);
+    color: var(--danger-color);
+}
+
+.modal-content {
+    border-radius: 15px;
+    border: none;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--dark-bg), var(--secondary-color));
+    color: white;
+    border-radius: 15px 15px 0 0;
+}
+
+.modal-title {
+    font-weight: 600;
+}
+
+/* Chart styles */
+.chart-container {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+}
+
+.chart-container h4 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+/* Animation classes */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .card-title {
+        font-size: 1.25rem;
+    }
+    
+    .risk-score {
+        font-size: 2rem;
+    }
+    
+    .hero-section {
+        padding: 2rem 0;
+    }
+    
+    .feature-card {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Analysis sections styling */
+.analysis-section {
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.analysis-section h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid;
+}
+
+.risk-score-section {
+    background-color: rgba(52, 152, 219, 0.1);
+}
+
+.risk-score-section h3 {
+    color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.details-section {
+    background-color: rgba(46, 204, 113, 0.1);
+}
+
+.details-section h3 {
+    color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.health-section {
+    background-color: rgba(231, 76, 60, 0.1);
+}
+
+.health-section h3 {
+    color: var(--danger-color);
+    border-color: var(--danger-color);
+}
+
+.limits-section {
+    background-color: rgba(241, 196, 15, 0.1);
+}
+
+.limits-section h3 {
+    color: var(--warning-color);
+    border-color: var(--warning-color);
+}
+
+.adulteration-info-section {
+    background-color: rgba(155, 89, 182, 0.1);
+}
+
+.adulteration-info-section h3 {
+    color: #9b59b6;
+    border-color: #9b59b6;
+}
+
+.alternatives-section {
+    background-color: rgba(52, 73, 94, 0.1);
+}
+
+.alternatives-section h3 {
+    color: #34495e;
+    border-color: #34495e;
+}
+
+.recipes-section {
+    background-color: rgba(46, 204, 113, 0.1);
+}
+
+.recipes-section h3 {
+    color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+/* Recipe cards styling */
+.recipe-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.recipe-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px);
+}
+
+.recipe-card h4 {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.recipe-card h5 {
+    color: var(--secondary-color);
+    font-size: 1rem;
+    margin: 1rem 0 0.5rem;
+}
+
+.recipe-ingredients ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.recipe-ingredients li {
+    padding: 0.25rem 0;
+    color: var(--primary-color);
+}
+
+.recipe-instructions p {
+    color: var(--primary-color);
+    line-height: 1.6;
+}
+
+/* Expiry status styling */
+.expiry-status {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.expiry-status.success {
+    background-color: rgba(46, 204, 113, 0.2);
+    color: var(--success-color);
+}
+
+.expiry-status.warning {
+    background-color: rgba(241, 196, 15, 0.2);
+    color: var(--warning-color);
+}
+
+.expiry-status.danger {
+    background-color: rgba(231, 76, 60, 0.2);
+    color: var(--danger-color);
+}
+
+/* Analysis list styling */
+.analysis-section ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.analysis-section ul li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.analysis-section ul li:last-child {
+    border-bottom: none;
+}
+
+.analysis-section strong {
+    color: var(--primary-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .recipe-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .analysis-section {
+        padding: 1rem;
+    }
+    
+    .analysis-section h3 {
+        font-size: 1.1rem;
+    }
+    
+    .recipe-card h4 {
+        font-size: 1.1rem;
+    }
+}
+
+/* Dashboard styles */
+.dashboard-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(52, 152, 219, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+}
+
+.dashboard-card-icon i {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+}
+
+.dashboard-card-icon.safe {
+    background: rgba(46, 204, 113, 0.1);
+}
+
+.dashboard-card-icon.safe i {
+    color: var(--success-color);
+}
+
+.dashboard-card-icon.warning {
+    background: rgba(241, 196, 15, 0.1);
+}
+
+.dashboard-card-icon.warning i {
+    color: var(--warning-color);
+}
+
+.dashboard-card-icon.danger {
+    background: rgba(231, 76, 60, 0.1);
+}
+
+.dashboard-card-icon.danger i {
+    color: var(--danger-color);
+}
+
+.dashboard-card-content h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.dashboard-card-content p {
+    margin: 0;
+    color: #666;
+}
+
+/* History list styles */
+.history-list {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.history-item {
+    background: white;
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.history-item:hover {
+    transform: translateX(5px);
+}
+
+.history-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.history-item-header h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.status-badge.safe {
+    background-color: rgba(46, 204, 113, 0.2);
+    color: var(--success-color);
+}
+
+.status-badge.warning {
+    background-color: rgba(241, 196, 15, 0.2);
+    color: var(--warning-color);
+}
+
+.status-badge.danger {
+    background-color: rgba(231, 76, 60, 0.2);
+    color: var(--danger-color);
+}
+
+.history-item-details {
+    display: flex;
+    justify-content: space-between;
+}
+
+.history-item-details p {
+    margin: 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.history-item-details i {
+    color: var(--secondary-color);
+}
+
+/* Test details modal styles */
+.modal-lg {
+    max-width: 800px;
+}
+
+.test-details-section {
+    margin-bottom: 1.5rem;
+}
+
+.test-details-section h5 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--secondary-color);
+}
+
+.test-details-section p {
+    margin-bottom: 0.5rem;
+}
+
+.test-details-section strong {
+    color: var(--primary-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .dashboard-card {
+        margin-bottom: 1rem;
+    }
+    
+    .dashboard-card-content h3 {
+        font-size: 1.5rem;
+    }
+    
+    .history-item-header h4 {
+        font-size: 1rem;
+    }
+    
+    .history-item-details {
+        flex-direction: column;
+    }
+    
+    .history-item-details p {
+        margin-bottom: 0.25rem;
+    }
+}
+
+/* Product Information Sections */
+.product-info-section {
+    background-color: #e3f2fd;
+    border-left: 4px solid #2196f3;
+}
+
+.nutritional-section {
+    background-color: #f1f8e9;
+    border-left: 4px solid #8bc34a;
+}
+
+.quality-section {
+    background-color: #fff3e0;
+    border-left: 4px solid #ff9800;
+}
+
+.analysis-section h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.analysis-section p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.analysis-section ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.analysis-section ul li {
+    margin-bottom: 8px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.analysis-section ul li:before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #666;
+}
+
+.analysis-section strong {
+    color: #444;
+    font-weight: 600;
+}
+
+/* Quality Indicators */
+.quality-section ul li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.quality-section ul li:before {
+    content: "✓";
+    color: #4caf50;
+}
+
+/* Nutritional Information */
+.nutritional-section ul li {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.nutritional-section ul li:last-child {
+    border-bottom: none;
+}
+
+/* Product Description */
+.product-info-section p {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.product-info-section strong {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .analysis-section {
+        padding: 15px;
+    }
+    
+    .analysis-section h3 {
+        font-size: 1.1rem;
+    }
+    
+    .analysis-section ul li {
+        font-size: 0.9rem;
+    }
+    
+    .nutritional-section ul li {
+        flex-direction: column;
+        gap: 2px;
+    }
+}

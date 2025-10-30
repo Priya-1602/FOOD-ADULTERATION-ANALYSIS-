@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Analysis - Food Safety Analyzer Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-shield-alt me-2"></i>
+                AI ADULTERATION DETECTOR ANALYSIS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/analysis">
+                            <i class="fas fa-microscope me-1"></i> Analysis
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/visualization">
+                            <i class="fas fa-chart-bar me-1"></i> Visualization
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/detection">
+                            <i class="fas fa-search me-1"></i> Detection Guide
+                        </a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">
+                            <i class="fas fa-tachometer-alt me-1"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#infoModal">
+                            <i class="fas fa-info-circle me-1"></i> About
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card main-card">
+                    <div class="card-body">
+                        <h2 class="card-title">
+                            <i class="fas fa-microscope me-2"></i>
+                            Food Analysis
+                        </h2>
+                        <form id="analysisForm">
+                            <div class="mb-3">
+                                <label for="foodItem" class="form-label">
+                                    <i class="fas fa-utensils me-2"></i>Food Item
+                                </label>
+                                <input type="text" class="form-control" id="foodItem" required
+                                    placeholder="Enter food item name">
+                            </div>
+                            <div class="mb-3">
+                                <label for="foodCategory" class="form-label">
+                                    <i class="fas fa-tags me-2"></i>Food Category
+                                </label>
+                                <select class="form-select" id="foodCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="dairy">Dairy Products</option>
+                                    <option value="meat">Meat & Poultry</option>
+                                    <option value="grains">Grains & Cereals</option>
+                                    <option value="vegetables">Vegetables</option>
+                                    <option value="fruits">Fruits</option>
+                                    <option value="spices">Spices & Condiments</option>
+                                    <option value="beverages">Beverages</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="expiryDate" class="form-label">
+                                    <i class="fas fa-calendar-alt me-2"></i>Expiry Date
+                                </label>
+                                <input type="date" class="form-control" id="expiryDate" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="adulterationName" class="form-label">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>Adulteration Type
+                                </label>
+                                <select class="form-select" id="adulterationName" required>
+                                    <option value="">Select Adulteration Type</option>
+                                    <option value="melamine">Melamine</option>
+                                    <option value="formalin">Formalin</option>
+                                    <option value="synthetic colors">Synthetic Colors</option>
+                                    <option value="borax">Borax</option>
+                                    <option value="metanil yellow">Metanil Yellow</option>
+                                    <option value="starch">Starch</option>
+                                    <option value="water">Water</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div id="customAdulteration" class="mb-3 d-none">
+                                <label for="customAdulterationName" class="form-label">
+                                    <i class="fas fa-edit me-2"></i>Custom Adulteration Name
+                                </label>
+                                <input type="text" class="form-control" id="customAdulterationName"
+                                    placeholder="Enter custom adulteration name">
+                            </div>
+                            <div class="mb-3">
+                                <label for="adulterationPercentage" class="form-label">
+                                    <i class="fas fa-percentage me-2"></i>Adulteration Percentage
+                                </label>
+                                <input type="range" class="form-range" id="adulterationPercentage" 
+                                    min="0" max="100" step="0.1" value="0">
+                                <div class="d-flex justify-content-between">
+                                    <span>0%</span>
+                                    <span id="percentageValue">0%</span>
+                                    <span>100%</span>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="additionalNotes" class="form-label">
+                                    <i class="fas fa-sticky-note me-2"></i>Additional Notes
+                                </label>
+                                <textarea class="form-control" id="additionalNotes" rows="3"
+                                    placeholder="Add any additional information about the food item"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-search me-2"></i>Analyze
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card main-card">
+                    <div class="card-body">
+                        <h2 class="card-title">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            Analysis Results
+                        </h2>
+                        <div id="results" class="mt-3">
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Enter food details to get analysis results.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Modal -->
+    <div class="modal fade" id="infoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-info-circle me-2"></i>
+                        About Food Safety Analyzer
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Food Safety Analyzer Pro helps you detect potential food adulteration and ensure safe consumption.</p>
+                    <h6>Features:</h6>
+                    <ul>
+                        <li>Real-time adulteration analysis</li>
+                        <li>Expiry date tracking</li>
+                        <li>Health risk assessment</li>
+                        <li>Alternative product suggestions</li>
+                        <li>Visual analytics and trends</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html> 
