@@ -9,6 +9,7 @@ from product_info import (
     get_nutritional_info
 )
 import requests
+import os
 
 app = Flask(__name__)
 
@@ -109,7 +110,7 @@ def calculate_risk_score(adulteration_type, percentage, expiry_date):
         return 50  # Moderate risk
 
 # Add GROQ API configuration
-GROQ_API_KEY = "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"
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODEL = "meta-llama/llama-4-scout-17b-16e-instruct"  # Define model name as a constant
 
